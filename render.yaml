@@ -1,0 +1,22 @@
+# Render 部署配置
+services:
+  - type: web
+    name: airdrop-automation
+    env: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./database/airdrop.db
+      - key: API_HOST
+        value: 0.0.0.0
+      - key: API_PORT
+        value: 8000
+      - key: TASK_INTERVAL_MINUTES
+        value: 60
+      - key: MAX_CONCURRENT_TASKS
+        value: 5
+    healthCheckPath: /api/health
+    autoDeploy: true
+
