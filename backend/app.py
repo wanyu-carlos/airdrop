@@ -20,8 +20,8 @@ from backend.tasks import AirdropTaskExecutor, TaskScheduler
 from pydantic import BaseModel
 
 # 配置日志
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
+from backend.core.logger import setup_logger
+logger = setup_logger("airdrop", os.getenv("LOG_LEVEL", "INFO"))
 
 # 初始化数据库（如果不存在）
 try:

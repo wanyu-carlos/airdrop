@@ -9,4 +9,7 @@ aiohttp==3.9.1
 apscheduler==3.10.4
 requests==2.31.0
 python-multipart==0.0.6
+eth-account==0.9.0
+eth-abi==4.1.0
+mnemonic==0.20
 
