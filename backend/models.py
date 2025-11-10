@@ -39,7 +39,7 @@ class Task(Base):
     error_message = Column(Text)
     created_at = Column(DateTime, default=datetime.utcnow)
     completed_at = Column(DateTime)
-    metadata = Column(Text)  # JSON string for additional data
+    task_metadata = Column(Text)  # JSON string for additional data
 
 
 class Milestone(Base):

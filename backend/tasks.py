@@ -46,7 +46,7 @@ class AirdropTaskExecutor:
                 task.amount = result.get("amount")
                 task.gas_used = result.get("gas_used")
                 task.completed_at = datetime.utcnow()
-                task.metadata = json.dumps(result.get("metadata", {}))
+                task.task_metadata = json.dumps(result.get("metadata", {}))
                 
                 db.commit()
                 return {"success": True, "task_id": task.id, **result}
